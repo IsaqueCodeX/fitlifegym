@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Design System - Academia FitLife
+  Estética: Industrial, Underground de Luxo
+  Paleta: Dark Mode com Amarelo Neon
+*/
+
+@layer base {
+  :root {
+    /* Cores Base - Modo Dark por padrão */
+    --background: 0 0% 0%; /* #000000 - Preto Absoluto */
+    --foreground: 0 0% 100%; /* #FFFFFF - Branco Puro */
+
+    --card: 0 0% 10%; /* #1a1a1a - Cinza Chumbo */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Amarelo Neon (#EEFF00) em HSL: 66 100% 50% */
+    --primary: 66 100% 50%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 66 100% 50%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 66 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Neon Glow Effects */
+    --neon-glow: 0 0 20px hsl(66 100% 50% / 0.5), 0 0 40px hsl(66 100% 50% / 0.3);
+    --neon-glow-intense: 0 0 30px hsl(66 100% 50% / 0.7), 0 0 60px hsl(66 100% 50% / 0.4);
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 66 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 66 100% 50%;
+  }
+
+  /* Não precisamos de .dark pois já é dark mode por padrão */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Tipografia - Montserrat para títulos */
+  h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* Botão com Pulse Neon */
+  .btn-neon-pulse {
+    @apply relative overflow-hidden;
+    animation: neon-pulse 2s ease-in-out infinite;
+  }
+
+  /* Card com Hover Glow */
+  .card-neon-hover {
+    @apply transition-all duration-300 border-2 border-transparent;
+  }
+
+  .card-neon-hover:hover {
+    border-color: hsl(var(--primary));
+    box-shadow: var(--neon-glow);
+  }
+
+  /* Glassmorphism Header */
+  .glass-header {
+    @apply backdrop-blur-md bg-black/70 border-b border-white/10;
+  }
+
+  /* Text Glow */
+  .text-neon-glow {
+    text-shadow: 0 0 10px hsl(66 100% 50% / 0.8), 0 0 20px hsl(66 100% 50% / 0.5);
+  }
+}
+
+@layer utilities {
+  /* Animação de Pulse Neon */
+  @keyframes neon-pulse {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(66 100% 50% / 0.5), 0 0 10px hsl(66 100% 50% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(66 100% 50% / 0.8), 0 0 40px hsl(66 100% 50% / 0.5);
+    }
+  }
+
+  /* Parallax */
+  .parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  @media (max-width: 768px) {
+    .parallax-bg {
+      background-attachment: scroll;
+    }
+  }
+}
